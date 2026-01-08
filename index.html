@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zpie Restaurant | Authentic Taste of Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* 1. VARIABLES */
+        :root {
+            --bg-dark: #050505;
+            --bg-panel: #0f1012;
+            --color-gold: #D4AF37;
+            --color-gold-dim: rgba(212, 175, 55, 0.15);
+            --color-red: #C70039;
+            --color-text: #f0f0f0;
+            --color-text-muted: #a0a0a0;
+            
+            --font-head: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+            --glass-blur: blur(10px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-dark);
+            /* Subtle Texture */
+            background-image: radial-gradient(circle at 50% 50%, #111 0%, #050505 100%);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-family: var(--font-head); color: var(--color-gold); font-weight: 700; }
+        .text-center { text-align: center; }
+        .uppercase { text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block; padding: 12px 30px;
+            border: 1px solid var(--color-gold); color: var(--color-gold);
+            text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
+            transition: 0.2s; background: transparent; cursor: pointer;
+            font-size: 0.9rem; font-family: var(--font-body); font-weight: 600;
+        }
+        .btn:hover { background: var(--color-gold); color: var(--bg-dark); box-shadow: 0 0 20px var(--color-gold-dim); }
+        .btn-filled { background: var(--color-gold); color: var(--bg-dark); }
+        .btn-filled:hover { background: #fff; border-color: #fff; }
+        .btn-red { background: var(--color-red); border-color: var(--color-red); color: #fff; }
+        .btn-red:hover { background: #900028; border-color: #900028; }
+
+        /* 2. BACKGROUND ANIMATION (Optimized) */
+        #falling-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+            will-change: transform; /* Performance optimization */
+        }
+        .falling-item {
+            position: absolute; top: -10%; font-size: 1.5rem; opacity: 0.15;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* 3. LAYOUT SECTIONS */
+        section { padding: 5rem 1rem; position: relative; z-index: 2; width: 100%; }
+
+        /* HERO */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; position: relative; padding: 0;
+        }
+        .hero-video {
+            position: absolute; top: 50%; left: 50%; width: 100%; height: 100%;
+            object-fit: cover; transform: translate(-50%, -50%); z-index: 0;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.3), rgba(5,5,5,0.9));
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative; z-index: 2; text-align: center;
+            border: 1px solid var(--color-gold-dim); padding: 3rem;
+            backdrop-filter: blur(5px); background: rgba(0,0,0,0.4);
+            max-width: 800px;
+            /* Instant Visibility */
+            opacity: 1; transform: none; 
+        }
+        .hero h1 { font-size: clamp(3rem, 6vw, 5rem); margin: 0; line-height: 1.1; }
+        .hero p { font-size: 1.2rem; letter-spacing: 3px; margin: 1rem 0 2rem 0; color: #fff; text-transform: uppercase; }
+
+        /* EXPERIENCE */
+        .experience { background: #0a0a0a; text-align: center; padding-top: 6rem; }
+        .video-wrapper {
+            width: 100%; max-width: 1200px; margin: 0 auto;
+            position: relative; border: 1px solid var(--color-gold-dim);
+            height: 60vh; overflow: hidden;
+        }
+        .video-wrapper video { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+        .quote-overlay {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90%; font-family: var(--font-head); font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic; color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.9);
+        }
+
+        /* SIGNATURES */
+        .signatures { overflow-x: hidden; background: var(--bg-dark); }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header span { color: var(--color-red); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 0.9rem; }
+        
+        .sig-scroll-container {
+            display: flex; gap: 2rem; overflow-x: auto; padding: 1rem 5vw;
+            scrollbar-width: none;
+        }
+        .sig-scroll-container::-webkit-scrollbar { display: none; }
+        
+        .sig-card {
+            min-width: 320px; height: 450px; position: relative;
+            border-radius: 4px; overflow: hidden; flex-shrink: 0;
+            border: 1px solid #333; transition: 0.3s;
+        }
+        .sig-card:hover { transform: scale(1.02); border-color: var(--color-gold); }
+        .sig-card img { width: 100%; height: 100%; object-fit: cover; }
+        .sig-info {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, #000 0%, transparent 100%);
+            padding: 30px 20px 20px;
+        }
+        .badge {
+            position: absolute; top: 15px; right: 15px;
+            background: var(--color-gold); color: #000;
+            padding: 5px 12px; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* MENU SECTION */
+        .menu-section { background: var(--bg-panel); min-height: 100vh; }
+        
+        .tabs {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+            margin-bottom: 40px; max-width: 1000px; margin-left: auto; margin-right: auto;
+        }
+        .tab-btn {
+            background: transparent; border: 1px solid #333; color: var(--color-text-muted);
+            padding: 10px 20px; cursor: pointer; transition: 0.3s;
+            font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            border-color: var(--color-gold); color: var(--color-gold);
+            background: var(--color-gold-dim);
+        }
+
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px; max-width: 1200px; margin: 0 auto;
+        }
+        .menu-item {
+            background: var(--glass-bg); border: var(--glass-border);
+            backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            padding: 25px; border-radius: 4px; transition: 0.3s;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .menu-item:hover { border-color: var(--color-gold); transform: translateY(-2px); }
+        
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .item-name { font-family: var(--font-head); font-size: 1.2rem; color: #fff; font-weight: 600; }
+        .veg-mark { color: #2ecc71; font-size: 0.7rem; margin-right: 5px; border: 1px solid #2ecc71; padding: 1px 4px; }
+        .non-veg-mark { color: var(--color-red); font-size: 0.7rem; margin-right: 5px; border: 1px solid var(--color-red); padding: 1px 4px; }
+        .item-price { color: var(--color-gold); font-weight: 700; font-size: 1.1rem; }
+        
+        .add-btn {
+            background: transparent; border: 1px solid var(--color-gold); color: var(--color-gold);
+            width: 100%; padding: 8px; margin-top: 15px; cursor: pointer;
+            text-transform: uppercase; font-size: 0.8rem; font-weight: 600; transition: 0.2s;
+        }
+        .add-btn:hover { background: var(--color-gold); color: #000; }
+        
+        .qty-control {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--color-gold); color: #000; margin-top: 15px; border-radius: 2px;
+        }
+        .qty-btn {
+            background: transparent; border: none; font-weight: bold; font-size: 1.2rem;
+            padding: 5px 15px; cursor: pointer; color: #000;
+        }
+        .qty-display { font-weight: 700; }
+
+        /* REVIEWS */
+        .reviews-section { background: #080808; text-align: center; }
+        .review-carousel {
+            max-width: 700px; margin: 0 auto; position: relative;
+            border: 1px solid #222; padding: 3rem;
+        }
+        .review-text { font-family: var(--font-head); font-size: 1.3rem; font-style: italic; margin-bottom: 1.5rem; }
+        .review-author { color: var(--color-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .stars { color: var(--color-gold); margin-bottom: 1rem; font-size: 0.9rem; }
+
+        /* BOOKING */
+        .booking-section {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover; background-attachment: fixed;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .booking-form {
+            width: 100%; max-width: 500px; background: rgba(5,5,5,0.9);
+            padding: 3rem; border: 1px solid var(--color-gold);
+            backdrop-filter: blur(10px);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; color: var(--color-gold); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+        .form-control {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid #444;
+            padding: 10px 0; color: #fff; font-family: var(--font-body); font-size: 1rem;
+            border-radius: 0; outline: none; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--color-gold); }
+
+        /* FOOTER */
+        footer { background: #000; padding: 4rem 1rem; text-align: center; border-top: 1px solid #111; }
+        .footer-quote { font-family: var(--font-head); font-size: 1.5rem; color: #fff; margin-bottom: 2rem; font-style: italic; }
+        .socials a { color: var(--color-gold); margin: 0 15px; font-size: 1.2rem; transition: 0.3s; }
+        .socials a:hover { color: #fff; transform: scale(1.1); }
+        .copyright { color: #555; font-size: 0.8rem; margin-top: 30px; }
+
+        /* CART & MODAL */
+        #sticky-cart {
+            position: fixed; bottom: -100px; left: 0; width: 100%;
+            background: rgba(15, 15, 15, 0.98); border-top: 1px solid var(--color-gold);
+            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+            z-index: 9999; transition: bottom 0.4s ease; box-shadow: 0 -5px 30px rgba(0,0,0,1);
+        }
+        #sticky-cart.active { bottom: 0; }
+        .cart-info span { display: block; }
+        .cart-total { font-size: 1.3rem; color: var(--color-gold); font-family: var(--font-head); font-weight: 700; }
+        .cart-count { font-size: 0.8rem; color: #888; }
+        
+        #checkout-modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 10000;
+            display: none; justify-content: center; align-items: center; padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: #111; border: 1px solid var(--color-gold); padding: 30px;
+            width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative;
+        }
+        .close-modal { position: absolute; top: 15px; right: 15px; color: #fff; cursor: pointer; font-size: 1.5rem; }
+        .order-row { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding: 12px 0; font-size: 0.95rem; }
+        .modal-total-row { display: flex; justify-content: space-between; border-top: 1px solid var(--color-gold); padding-top: 15px; margin-top: 15px; font-family: var(--font-head); color: var(--color-gold); font-size: 1.3rem; }
+        .table-input {
+            width: 100%; margin: 20px 0; padding: 15px; background: #000;
+            border: 1px solid #333; color: #fff; text-align: center;
+            font-size: 1.1rem; font-family: var(--font-body);
+        }
+        .table-input:focus { border-color: var(--color-red); outline: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .menu-item { padding: 15px; }
+            .sig-card { min-width: 280px; height: 380px; }
+        }
+        @media (max-width: 480px) {
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="falling-container"></div>
+
+    <header class="hero">
+        <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920&auto=format&fit=crop">
+            <source src="https://videos.pexels.com/video-files/3196238/3196238-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h4 class="uppercase" style="letter-spacing: 4px; color: #fff; margin-bottom: 10px; font-size: 0.8rem;">Est. 2024</h4>
+            <h1>ZPIE RESTAURANT</h1>
+            <p>Authentic Taste of Punjab</p>
+            <a href="#booking" class="btn btn-filled">Reserve a Table</a>
+        </div>
+    </header>
+
+    <section class="experience">
+        <div class="section-header">
+            <span>The Art of Culinary</span>
+            <h2>THE ZPIE EXPERIENCE</h2>
+        </div>
+        <div class="video-wrapper">
+            <video autoplay loop muted playsinline>
+                <source src="https://videos.pexels.com/video-files/4253335/4253335-hd_1920_1080_30fps.mp4" type="video/mp4">
+            </video>
+            <div class="quote-overlay">
+                "One cannot think well, love well, sleep well, if one has not dined well."
+            </div>
+        </div>
+    </section>
+
+    <section class="signatures">
+        <div class="section-header">
+            <span>Chef's Choice</span>
+            <h2>ICONIC TASTES</h2>
+        </div>
+        <div class="sig-scroll-container">
+            <div class="sig-card">
+                <div class="badge">Must Try</div>
+                
+                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop" alt="Dal Makhani">
+                <div class="sig-info">
+                    <h3>Dal Makhani</h3>
+                    <p style="color:#ccc; font-size:0.9rem;">Simmered for 24 hours.</p>
+                </div>
+            </div>
+            <div class="sig-card">
+                <div class="badge">Bestseller</div>
+                
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop" alt="Mutton Burra">
+                <div class="sig-info">
+                    <h3>Mutton Burra</h3>
+                    <p style="color:#ccc; font-size:0.9rem;">Charcoal grilled lamb chops.</p>
+                </div>
+            </div>
+            <div class="sig-card">
+                <div class="badge">Classic</div>
+                
+                <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=800&auto=format&fit=crop" alt="Butter Chicken">
+                <div class="sig-info">
+                    <h3>Butter Chicken</h3>
+                    <p style="color:#ccc; font-size:0.9rem;">Rich tomato & butter gravy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="section-header" style="padding-top: 3rem;">
+            <span>Fine Dining</span>
+            <h2>OUR MENU</h2>
+        </div>
+
+        <div class="tabs" id="menu-tabs"></div>
+        <div class="menu-grid" id="menu-container"></div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="section-header">
+            <span>Social Proof</span>
+            <h2>GUEST LOVE</h2>
+        </div>
+        <div class="review-carousel" id="review-display">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="review-text">"The Dal Makhani is pure gold. Best Punjabi food in town!"</p>
+            <p class="review-author">- Rahul S.</p>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="booking-form">
+            <h2 class="text-center" style="margin-bottom: 2rem;">RESERVE A TABLE</h2>
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="book-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="book-phone" class="form-control" required>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="book-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="book-time" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <input type="number" id="book-guests" class="form-control" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-filled" style="width:100%; margin-top:1rem;">Request via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-quote">"People who love to eat are always the best people."</div>
+        <div class="socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="copyright">&copy; 2024 Zpie Restaurant. All Rights Reserved.</p>
+    </footer>
+
+    <div id="sticky-cart">
+        <div class="cart-info">
+            <span class="cart-total" id="sticky-total">₹0</span>
+            <span class="cart-count" id="sticky-count">0 items selected</span>
+        </div>
+        <button class="btn btn-filled" onclick="openCheckout()">View Cart</button>
+    </div>
+
+    <div id="checkout-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2 class="text-center" style="margin-bottom:20px;">Your Order</h2>
+            <div id="modal-items"></div>
+            <div class="modal-total-row">
+                <span>Total</span>
+                <span id="modal-final-total">₹0</span>
+            </div>
+            <input type="number" id="table-number" class="table-input" placeholder="Enter Table Number (1-20)" min="1" max="20">
+            <button class="btn btn-red" style="width:100%;" onclick="sendOrderToWhatsapp()">
+                <i class="fab fa-whatsapp"></i> &nbsp; PLACE ORDER
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const PHONE = "919641609686";
+        const menuData = [
+            { id: 101, cat: "Veg Starters", name: "Paneer Tikka", price: 290, type: "veg" },
+            { id: 102, cat: "Veg Starters", name: "Paneer Pahadi Tikka", price: 290, type: "veg" },
+            { id: 103, cat: "Veg Starters", name: "Peshawari Paneer Tikka", price: 290, type: "veg" },
+            { id: 104, cat: "Veg Starters", name: "Paneer Malai Tikka", price: 300, type: "veg" },
+            { id: 105, cat: "Veg Starters", name: "Stuffed Mushroom Tikka", price: 300, type: "veg" },
+            { id: 201, cat: "Veg Kebabs", name: "Veg Seekh Kebab", price: 220, type: "veg" },
+            { id: 202, cat: "Veg Kebabs", name: "Cheese Corn Seekh Kebab", price: 295, type: "veg" },
+            { id: 301, cat: "Veg Main", name: "Patiala Sev Tamatar", price: 200, type: "veg" },
+            { id: 302, cat: "Veg Main", name: "Paneer Lababdar", price: 295, type: "veg" },
+            { id: 303, cat: "Veg Main", name: "Paneer Handi", price: 285, type: "veg" },
+            { id: 304, cat: "Veg Main", name: "Paneer Butter Masala", price: 320, type: "veg" },
+            { id: 305, cat: "Veg Main", name: "Kaju Curry", price: 340, type: "veg" },
+            { id: 401, cat: "Dal", name: "Dal Fry", price: 170, type: "veg" },
+            { id: 402, cat: "Dal", name: "Dal Tadka", price: 190, type: "veg" },
+            { id: 403, cat: "Dal", name: "Dal Makhani", price: 250, type: "veg" },
+            { id: 501, cat: "Non-Veg Starters", name: "Chicken Tikka", price: 360, type: "non-veg" },
+            { id: 502, cat: "Non-Veg Starters", name: "Chicken Pahadi Tikka", price: 360, type: "non-veg" },
+            { id: 503, cat: "Non-Veg Starters", name: "Peshawari Chicken Tikka", price: 360, type: "non-veg" },
+            { id: 504, cat: "Non-Veg Starters", name: "Chicken Malai Tikka", price: 390, type: "non-veg" },
+            { id: 601, cat: "Non-Veg Kebabs", name: "Full Tangdi Kebab", price: 195, type: "non-veg" },
+            { id: 602, cat: "Non-Veg Kebabs", name: "Chicken Seekh Kebab", price: 260, type: "non-veg" },
+            { id: 603, cat: "Non-Veg Kebabs", name: "Mutton Seekh Kebab", price: 295, type: "non-veg" },
+            { id: 604, cat: "Non-Veg Kebabs", name: "Mutton Burra Kebab", price: 495, type: "non-veg" },
+            { id: 701, cat: "Non-Veg Main", name: "Chicken Curry", price: 350, type: "non-veg" },
+            { id: 702, cat: "Non-Veg Main", name: "Makhan Wala Chicken", price: 350, type: "non-veg" },
+            { id: 703, cat: "Non-Veg Main", name: "Chicken Rara", price: 360, type: "non-veg" },
+            { id: 704, cat: "Non-Veg Main", name: "Mutton Curry", price: 500, type: "non-veg" },
+            { id: 705, cat: "Non-Veg Main", name: "Mutton Rara", price: 550, type: "non-veg" },
+            { id: 706, cat: "Non-Veg Main", name: "Egg Curry", price: 250, type: "non-veg" },
+            { id: 801, cat: "Tandoor", name: "Tandoori Chicken (Half)", price: 260, type: "non-veg" },
+            { id: 802, cat: "Tandoor", name: "Tandoori Chicken (Full)", price: 495, type: "non-veg" },
+            { id: 901, cat: "Breads/Rice", name: "Tandoori Roti", price: 15, type: "veg" },
+            { id: 902, cat: "Breads/Rice", name: "Butter Roti", price: 20, type: "veg" },
+            { id: 903, cat: "Breads/Rice", name: "Lachha Paratha", price: 30, type: "veg" },
+            { id: 904, cat: "Breads/Rice", name: "Naan", price: 35, type: "veg" },
+            { id: 905, cat: "Breads/Rice", name: "Butter Naan", price: 45, type: "veg" },
+            { id: 906, cat: "Breads/Rice", name: "Garlic Naan", price: 70, type: "veg" },
+            { id: 907, cat: "Breads/Rice", name: "Cheese Garlic Naan", price: 120, type: "veg" },
+            { id: 951, cat: "Breads/Rice", name: "Rice Plain", price: 150, type: "veg" },
+            { id: 952, cat: "Breads/Rice", name: "Jeera Rice", price: 170, type: "veg" },
+            { id: 1001, cat: "Bev/Desserts", name: "Punjabi Lassi", price: 95, type: "veg" },
+            { id: 1002, cat: "Bev/Desserts", name: "Ghee Gud Roti", price: 90, type: "veg" },
+            { id: 1003, cat: "Bev/Desserts", name: "Ice Cream", price: 90, type: "veg" }
+        ];
+
+        let cart = {}; 
+        const categories = [...new Set(menuData.map(item => item.cat))];
+
+        window.onload = () => {
+            initFallingFood();
+            initTabs();
+            renderMenu(categories[0]); 
+            // NOTE: Scroll reveal logic removed for instant loading.
+        };
+
+        function initFallingFood() {
+            const container = document.getElementById('falling-container');
+            const items = ['🌶️', '🌿', '🥘', '🧄', '🧅', '🍚'];
+            for(let i=0; i<15; i++){
+                const el = document.createElement('div');
+                el.className = 'falling-item';
+                el.innerText = items[Math.floor(Math.random()*items.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                // Negative delay ensures animation is already running when page loads
+                el.style.animationDelay = '-' + (Math.random() * 20) + 's'; 
+                container.appendChild(el);
+            }
+        }
+
+        function initTabs() {
+            const tabContainer = document.getElementById('menu-tabs');
+            categories.forEach((cat, index) => {
+                const btn = document.createElement('button');
+                btn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
+                btn.innerText = cat;
+                btn.onclick = () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderMenu(cat);
+                };
+                tabContainer.appendChild(btn);
+            });
+        }
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-container');
+            grid.innerHTML = '';
+            const items = menuData.filter(i => i.cat === category);
+            items.forEach(item => {
+                const qty = cart[item.id] || 0;
+                const isVeg = item.type === 'veg';
+                const markClass = isVeg ? 'veg-mark' : 'non-veg-mark';
+                const markIcon = isVeg ? '●' : '▲';
+                const card = document.createElement('div');
+                card.className = 'menu-item';
+                card.innerHTML = `
+                    <div class="item-header">
+                        <div>
+                            <span class="${markClass}">${markIcon}</span>
+                            <span class="item-name">${item.name}</span>
+                        </div>
+                    </div>
+                    <div class="item-price">₹${item.price}</div>
+                    <div id="action-${item.id}">
+                        ${qty > 0 ? getQtyControls(item.id, qty) : `<button class="add-btn" onclick="addToCart(${item.id})">ADD +</button>`}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function getQtyControls(id, qty) {
+            return `
+                <div class="qty-control">
+                    <button class="qty-btn" onclick="removeFromCart(${id})">-</button>
+                    <span class="qty-display">${qty}</span>
+                    <button class="qty-btn" onclick="addToCart(${id})">+</button>
+                </div>
+            `;
+        }
+
+        function addToCart(id) {
+            if(!cart[id]) cart[id] = 0;
+            cart[id]++;
+            updateUI(id);
+        }
+
+        function removeFromCart(id) {
+            if(cart[id]) {
+                cart[id]--;
+                if(cart[id] === 0) delete cart[id];
+            }
+            updateUI(id);
+        }
+
+        function updateUI(id) {
+            const actionDiv = document.getElementById(`action-${id}`);
+            if(actionDiv) {
+                const qty = cart[id] || 0;
+                actionDiv.innerHTML = qty > 0 ? getQtyControls(id, qty) : `<button class="add-btn" onclick="addToCart(${id})">ADD +</button>`;
+            }
+            updateStickyCart();
+        }
+
+        function updateStickyCart() {
+            let total = 0;
+            let count = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = menuData.find(i => i.id == parseInt(id));
+                if(item) {
+                    total += item.price * qty;
+                    count += qty;
+                }
+            }
+            document.getElementById('sticky-total').innerText = `₹${total}`;
+            document.getElementById('sticky-count').innerText = `${count} items selected`;
+            document.getElementById('modal-final-total').innerText = `₹${total}`;
+            
+            const sticky = document.getElementById('sticky-cart');
+            if(count > 0) sticky.classList.add('active');
+            else sticky.classList.remove('active');
+        }
+
+        function openCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            const container = document.getElementById('modal-items');
+            container.innerHTML = '';
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = menuData.find(i => i.id == parseInt(id));
+                if(item) {
+                    container.innerHTML += `
+                        <div class="order-row">
+                            <span>${item.name} x ${qty}</span>
+                            <span>₹${item.price * qty}</span>
+                        </div>
+                    `;
+                }
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').style.display = 'none';
+        }
+
+        function sendOrderToWhatsapp() {
+            const table = document.getElementById('table-number').value;
+            if(!table || table < 1 || table > 20) {
+                alert("Please enter a valid Table Number (1-20).");
+                return;
+            }
+            let message = `*NEW ORDER - ZPIE RESTAURANT*%0A----------------------------%0A🪑 *Table Number:* ${table}%0A%0A*Order Details:*%0A`;
+            let total = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = menuData.find(i => i.id == parseInt(id));
+                if(item) {
+                    message += `▪ ${item.name} x ${qty} = ₹${item.price * qty}%0A`;
+                    total += item.price * qty;
+                }
+            }
+            message += `%0A----------------------------%0A💰 *TOTAL PAYABLE: ₹${total}*`;
+            window.open(`https://wa.me/${PHONE}?text=${message}`, '_blank');
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('book-name').value;
+            const phone = document.getElementById('book-phone').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const guests = document.getElementById('book-guests').value;
+            const message = `Hello Zpie, I would like to book a table for ${guests} people on ${date} at ${time}.%0A%0AName: ${name}%0APhone: ${phone}`;
+            window.open(`https://wa.me/${PHONE}?text=${message}`, '_blank');
+        }
+
+        const reviews = [
+            { text: "The Dal Makhani is pure gold. Best Punjabi food in town!", auth: "Rahul S." },
+            { text: "Ambiance is 10/10. The Mutton Burra Kebab is a must-try.", auth: "Priya M." },
+            { text: "Authentic flavors, great service. Zpie never disappoints.", auth: "Amit K." }
+        ];
+        let reviewIdx = 0;
+        setInterval(() => {
+            reviewIdx = (reviewIdx + 1) % reviews.length;
+            const container = document.getElementById('review-display');
+            container.style.opacity = 0;
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"${reviews[reviewIdx].text}"</p>
+                    <p class="review-author">- ${reviews[reviewIdx].auth}</p>
+                `;
+                container.style.opacity = 1;
+            }, 500);
+        }, 5000);
+    </script>
+</body>
+</html>
